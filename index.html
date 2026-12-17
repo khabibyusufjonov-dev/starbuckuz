@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Cafe by StarBucks</title>
+<link rel="shortcut icon" href="./favicon-32x32.png" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Reset, hover va telefon versiyasi (media) */
+  /* Silliq scroll: menyu bosilganda bo'lim ustiga sekin o'tadi */
+  html{scroll-behavior:smooth}
+  section[id],#top{scroll-margin-top:20px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .nav a:hover,.foot a:hover{color:#1fd36b}
+
+  /* ===== KIRISH (INTRO) VA FON ANIMATSIYALARI ===== */
+  body.lock{overflow:hidden}
+  /* Orqa fon: sekin siljiydigan gradient */
+  #bg{position:fixed;inset:0;z-index:0;background:#050a07;overflow:hidden}
+  /* Fon: to'q fon + yumshoq yashil nur + oqib turuvchi egri chiziqlar */
+  .flow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .flow .glow{position:absolute;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,rgba(31,211,107,.28),rgba(31,211,107,0) 70%);animation:glowMove 18s ease-in-out infinite alternate}
+  .flow .g1{width:55vmax;height:55vmax;left:-15vmax;top:-10vmax}
+  .flow .g2{width:50vmax;height:50vmax;right:-18vmax;top:30%;animation-duration:23s;animation-delay:-6s;opacity:.8}
+  .flow .g3{width:45vmax;height:45vmax;left:25%;bottom:-25vmax;animation-duration:27s;animation-delay:-12s;opacity:.7}
+  .flow svg{position:absolute;inset:0;width:100%;height:100%;animation:flowSway 16s ease-in-out infinite alternate}
+  .flow path{fill:none;stroke-linecap:round}
+  .flow .base{stroke:#16301f;stroke-width:1.6;opacity:.9}
+  .flow .dark{stroke:#010302;stroke-width:3;opacity:.9}
+  .flow .run{stroke:#1fd36b;stroke-width:1.6;opacity:.55;stroke-dasharray:180 1400;animation:flowRun var(--t) linear infinite;animation-delay:var(--d)}
+  @keyframes flowRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-1580}}
+  @keyframes flowSway{from{transform:translate(-18px,-8px) scale(1.03)}to{transform:translate(18px,10px) scale(1.06)}}
+  @keyframes glowMove{from{transform:translate(0,0) scale(1)}to{transform:translate(8vmax,6vmax) scale(1.18)}}
+  @media(prefers-reduced-motion:reduce){.flow .glow,.flow svg,.flow .run{animation:none}}
+  /* Orqa fon rasmi: blur + sekin animatsiya */
+  .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .bean{position:absolute;bottom:-60px;left:var(--x);width:var(--s);height:var(--s);opacity:.28;animation:floaty var(--d) linear infinite;animation-delay:var(--dl)}
+  .bean img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#050a07;overflow:hidden;transition:opacity .9s,transform .9s}
+  #intro.hide{opacity:0;transform:scale(1.2);pointer-events:none}
+  #introCup{position:relative;width:min(58vw,260px);animation:cupFar 2.6s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 20px 40px rgba(31,211,107,.35))}
+  #introTitle{position:relative;font-size:clamp(28px,6vw,44px);font-weight:800;opacity:0;animation:enterIn .8s 2.2s forwards}
+  #enterBtn{position:relative;opacity:0;animation:enterIn .8s 2.8s forwards,pulse 2s 3.6s infinite;background:#1fd36b;color:#0b4b27;border:0;border-radius:30px;padding:14px 44px;font:700 15px 'Montserrat',sans-serif;cursor:pointer}
+  #enterBtn:hover{filter:brightness(1.12)}
+  #musicBtn{position:fixed;right:16px;bottom:16px;z-index:110;width:44px;height:44px;border-radius:50%;border:1px solid #1fd36b;background:#07100bcc;padding:0;cursor:pointer;display:none;overflow:hidden}
+  #musicBtn img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes cupFar{0%{transform:scale(.04) translateY(-60px) rotate(-25deg);opacity:0;filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes enterIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,211,107,.6)}70%{box-shadow:0 0 0 18px rgba(31,211,107,0)}100%{box-shadow:0 0 0 0 rgba(31,211,107,0)}}
+  @keyframes floaty{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(360deg)}}
+  @keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#07100b;font-family:'Montserrat',sans-serif}
+  a{text-decoration:none;color:inherit}
+  .btn:hover{filter:brightness(1.15)}
+  img{max-width:100%}
+  html{-webkit-text-size-adjust:100%}
+
+  /* ===== PLANSHET (gorizontal): 1024px va undan kichik ===== */
+  @media(max-width:1024px){
+    .pad{padding-left:40px!important;padding-right:40px!important}
+    .hero h1{font-size:42px!important}
+    .cup{width:220px!important;height:300px!important}
+    .cup img{right:-50px!important}
+    .panel{padding:20px 24px!important}
+    .about{gap:30px!important}
+    .about-img{width:36%!important;height:380px!important}
+    .about h2,.sec-title{font-size:32px!important}
+    .prod-row{gap:14px!important}
+    .prod-row .card{padding:16px!important}
+    .events-wrap{gap:24px!important}
+    .contacts{gap:30px!important}
+    .contact-img{width:34%!important;height:400px!important}
+  }
+
+  /* ===== PLANSHET (vertikal): 768px va undan kichik ===== */
+  @media(max-width:768px){
+    .pad{padding-left:28px!important;padding-right:28px!important}
+    .hero h1{font-size:36px!important}
+    .hero-p{width:90%!important}
+    .cup{width:190px!important;height:260px!important}
+    .cup img{right:-20px!important;top:0!important}
+    .stats{gap:26px!important}
+    .about-img{width:40%!important;height:340px!important}
+    .prod-row{flex-wrap:wrap!important}
+    .prod-row .card{flex:1 1 calc(50% - 10px)!important}
+    .events-wrap{flex-direction:column!important;align-items:flex-start!important}
+    .events-grid{width:100%!important}
+    .contact-img{width:40%!important;height:360px!important}
+    .foot{padding-left:28px!important;padding-right:28px!important}
+  }
+
+  /* ===== TELEFON: 600px va undan kichik ===== */
+  @media(max-width:600px){
+    .pad{padding-left:20px!important;padding-right:20px!important}
+    .nav span{gap:14px!important}
+    .hero{grid-template-columns:1fr!important;padding-top:20px!important}
+    .hero h1{font-size:30px!important;width:60%!important}
+    .hero-p{width:55%!important;font-size:10px!important}
+    .cup{position:absolute!important;right:-6px!important;top:56px!important;width:130px!important;height:180px!important}
+    .cup img{right:0!important;top:0!important}
+    .badge{right:8px!important;top:40px!important;width:46px!important;height:46px!important;font-size:10px!important}
+    .stats{gap:22px!important}
+    .stats b{font-size:20px!important}
+    .panel{flex-direction:column!important;gap:12px!important;border-radius:20px!important;margin-top:24px!important;padding:16px!important}
+    .panel>div{display:flex!important;align-items:center!important;gap:14px!important;text-align:left!important}
+    .panel>div>div{margin:0!important;flex-shrink:0}
+    .about{flex-direction:column!important;align-items:flex-start!important;margin-top:50px!important}
+    .about-img{width:100%!important;height:230px!important}
+    .about h2,.sec-title{font-size:26px!important}
+    .prod-row{flex-direction:column!important}
+    .prod-row .card{width:100%!important;flex:none!important}
+    #menu,#events,#contacts{margin-top:50px!important}
+    .events-wrap{flex-direction:column!important}
+    .events-grid{grid-template-columns:1fr 1fr!important}
+    .contacts{flex-direction:column!important;align-items:flex-start!important}
+    .contact-img{width:100%!important;height:220px!important}
+    .foot{flex-wrap:wrap!important;gap:14px!important;padding-left:20px!important;padding-right:20px!important}
+    #musicBtn{right:12px;bottom:12px;width:40px;height:40px}
+  }
+
+  /* ===== KICHIK TELEFON: 380px va undan kichik ===== */
+  @media(max-width:380px){
+    .hero h1{font-size:26px!important;width:62%!important}
+    .hero-p{width:58%!important}
+    .cup{width:110px!important;height:155px!important}
+    .stats{gap:14px!important}
+    .stats b{font-size:18px!important}
+    .events-grid{grid-template-columns:1fr!important}
+    .events-grid>div{grid-column:auto!important}
+    .about h2,.sec-title{font-size:23px!important}
+  }
+
+/* QOSHIMCHA-BOSH */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:translate .25s,scale .2s,box-shadow .35s,background-color .3s;
+}
+.btn[style*="background:#1fd36b"]{
+  background:linear-gradient(135deg,#5ff0a6,#1fd36b 55%,#2cc9b0)!important;
+  box-shadow:0 6px 22px rgba(63,230,170,.35);
+  animation:qNur 2.4s ease-in-out infinite;
+}
+.btn:not([style*="background:#1fd36b"]){
+  background:rgba(120,240,200,.1);
+  border-color:rgba(120,240,200,.35)!important;
+}
+/* yaltirash: telefonda ham o'zi takrorlanadi */
+.btn::before{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);pointer-events:none;
+  animation:qYalt 3.6s ease-in-out infinite;
+}
+@keyframes qYalt{0%,60%{left:-60%}100%{left:130%}}
+@keyframes qNur{50%{box-shadow:0 8px 32px rgba(80,235,200,.65)}}
+
+#enterBtn,#musicBtn{transition:scale .2s,filter .3s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#musicBtn{
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 0 22px rgba(80,235,200,.45);
+}
+@media(hover:hover){
+  .btn:hover{translate:0 -3px}
+  #enterBtn:hover,#musicBtn:hover{scale:1.07}
+}
+.btn:active,#enterBtn:active,#musicBtn:active{scale:.94}
+a:focus-visible,button:focus-visible{outline:2px solid #9ff5d0;outline-offset:3px}
+
+.q-tolqin{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.55);
+}
+
+/* PLANSHET */
+@media(min-width:601px) and (max-width:1024px){
+  .cup img{right:0!important}
+  .prod-row{flex-wrap:nowrap!important}
+  .prod-row .card{flex:1 1 0!important;min-width:0}
+  .btn{min-height:44px}
+}
+
+/* TELEFON */
+@media(max-width:600px){
+  html,body{overflow-x:hidden}
+  img,video{max-width:100%}
+  .nav{flex-wrap:wrap;justify-content:center;gap:10px}
+  .hero h1{width:100%!important;font-size:clamp(28px,9vw,38px)!important;line-height:1.15!important;overflow-wrap:break-word}
+  .hero-p{width:100%!important;font-size:15px!important;line-height:1.55!important}
+  .cup{position:relative!important;right:auto!important;top:auto!important;width:100%!important;height:auto!important;margin:12px auto 0;text-align:center}
+  .cup img{position:static!important;width:auto!important;max-width:80%!important;max-height:320px;object-fit:contain}
+  .badge{top:12px!important;right:8px!important}
+  .stats{flex-wrap:wrap;justify-content:space-around;gap:14px!important;margin-top:24px!important}
+  .prod-row{flex-direction:column!important;align-items:stretch!important}
+  .prod-row .card{width:100%!important;flex:none!important;box-sizing:border-box}
+  .btn{min-height:48px}
+  .hero .btn{width:100%;box-sizing:border-box;margin:5px 0}
+  #musicBtn{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Telefon yotiq holatda */
+@media(max-height:500px){
+  #intro{gap:10px!important}
+  #introCup{width:min(24vh,130px)!important}
+  #introTitle{font-size:24px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn::before,#enterBtn,#musicBtn{animation:none!important;transition:none}
+}
+/* Qotib turadigan menyu: suzuvchi shisha panel */
+.nav.q-qotgan{
+  position:fixed!important;
+  top:calc(10px + env(safe-area-inset-top,0px))!important;
+  left:12px!important;right:12px!important;
+  width:auto!important;max-width:1100px;margin:0 auto!important;
+  box-sizing:border-box;z-index:50;
+  padding:14px 22px!important;
+  border-radius:30px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12)),rgba(10,40,32,.35)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.25);
+}
+@media(max-width:600px){
+  .nav.q-qotgan{left:10px!important;right:10px!important;padding:12px 16px!important;border-radius:26px!important}
+}
+/* Butun sayt: Liquid Glass */
+html{scroll-behavior:smooth}
+body,button,input,.btn{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif!important}
+.btn,#enterBtn,#musicBtn{border-radius:999px!important}
+.btn{
+  border:1px solid rgba(255,255,255,.3)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 6px 20px rgba(0,0,0,.2);
+}
+.card,.badge,.stats>*{
+  border-radius:28px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 50%,rgba(255,255,255,.1))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.18)!important;
+}
+.stats>*{padding:12px 16px;box-sizing:border-box}
+.card img{border-radius:20px}
+@media(hover:hover){
+  .card{transition:translate .3s}
+  .card:hover{translate:0 -6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+}
+/* Tasty / Fresh / Available paneli */
+.q-panel{
+  border-radius:30px!important;padding:18px 22px!important;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.3)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 50%,rgba(255,255,255,.14))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 18px 40px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.2)!important;
+}
+.q-panel>*{
+  background:none!important;border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Pastdagi rasmlar */
+.q-rasm{
+  border-radius:30px!important;padding:10px!important;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.3)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 50%,rgba(255,255,255,.14))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 18px 40px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.2)!important;
+}
+/* Ramkasiz katta rasmlar */
+.q-toza{
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;
+}
+img.q-katta{
+  scale:1.3;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  filter:drop-shadow(0 16px 22px rgba(0,0,0,.35));
+}
+@media(max-width:600px){img.q-katta{scale:1.15;margin-top:16px;margin-bottom:16px}}
+/* Mahsulot kartalari (Buy Now) */
+.q-mahsulot.q-mahsulot{
+  border-radius:34px!important;padding:18px!important;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.3)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 50%,rgba(255,255,255,.13)),rgba(20,50,40,.25)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),0 20px 44px rgba(0,0,0,.32)!important;
+}
+/* QOSHIMCHA-OXIR */
+</style>
+</head>
+<body class="lock">
+
+<!-- Animatsiyali orqa fon (butun sayt ortida) -->
+<div id="bg"><div class="flow"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="dark" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520"/><path class="base" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520"/><path class="run" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520" style="--t:14s;--d:-0s"/><path class="dark" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300"/><path class="base" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300"/><path class="run" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300" style="--t:17s;--d:-4s"/><path class="dark" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640"/><path class="base" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640"/><path class="run" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640" style="--t:20s;--d:-8s"/><path class="dark" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780"/><path class="base" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780"/><path class="run" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780" style="--t:23s;--d:-12s"/><path class="dark" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120"/><path class="base" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120"/><path class="run" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120" style="--t:26s;--d:-16s"/></svg></div></div>
+
+<!-- ===== KIRISH SAHIFASI ===== -->
+<div id="intro">
+  <div class="flow"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="dark" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520"/><path class="base" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520"/><path class="run" d="M-100 700 C200 500 400 900 700 650 S1200 300 1560 520" style="--t:14s;--d:-0s"/><path class="dark" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300"/><path class="base" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300"/><path class="run" d="M-100 200 C300 350 500 -50 900 250 S1300 500 1560 300" style="--t:17s;--d:-4s"/><path class="dark" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640"/><path class="base" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640"/><path class="run" d="M-100 480 C250 300 450 650 800 480 S1250 760 1560 640" style="--t:20s;--d:-8s"/><path class="dark" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780"/><path class="base" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780"/><path class="run" d="M-100 850 C300 700 600 1000 1000 800 S1350 650 1560 780" style="--t:23s;--d:-12s"/><path class="dark" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120"/><path class="base" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120"/><path class="run" d="M-100 50 C250 150 600 -100 1000 80 S1350 250 1560 120" style="--t:26s;--d:-16s"/></svg></div>
+  <!-- RASM: kirish qismidagi kofe (stakan) rasmi, PNG fonsiz bo'lsa yaxshi. Uzoqdan yaqinlashib keladi -->
+  <img id="introCup" src="./usama-akram-zCDAYROwLC0-unsplash 1.png" alt="Coffee" style="border-radius:20px">
+  <div id="introTitle"><span style="color: #0b3a22;"> New Cafe by</span> <span style="color:#1fd36b">StarBucks</span></div>
+  <button id="enterBtn" type="button">Enter</button>
+</div>
+
+<!-- MUSIQA: pastdagi audioga o'z faylingizni qo'ying: <audio id="bgm" src="music.mp3" loop>. src bo'sh bo'lsa, tayyor yoqimli sintez musiqa o'ynaydi -->
+<audio id="bgm" loop preload="auto"></audio>
+<!-- RASM: musiqa yoqish/o'chirish tugmasi rasmlari (JS ichidagi ICON_ON va ICON_OFF ni almashtiring) -->
+<button id="musicBtn" type="button" aria-label="Musiqa"><img id="musicImg" alt=""></button>
+
+<div id="top" style="z-index:1;color:#fff;max-width:1200px;margin:0 auto;overflow:hidden;position:relative">
+
+  <!-- HERO -->
+  <section class="pad" style="padding:28px 60px 0;position:relative">
+    <nav class="nav" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600">
+      <a href="#top" style="color:#1fd36b;font-weight:800;font-size:15px">StarBucks</a>
+      <span style="display:flex;gap:22px;color:#cfd8d2"><a href="#about">About</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#contacts">Contacts</a></span>
+    </nav>
+
+    <div class="hero" style="display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding-top:50px;position:relative">
+      <div>
+        <h1 style="font-size:52px;line-height:1.1;font-weight:800">New Cafe by <span style="color:#1fd36b">StarBucks</span></h1>
+        <p class="hero-p" style="font-size:13px;color:#9aa8a0;margin-top:14px;width:80%;line-height:1.6">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+        <div style="display:flex;gap:10px;margin-top:22px">
+          <a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:12px;font-weight:700;padding:11px 22px;border-radius:22px">Select a coffee</a>
+          <a class="btn" href="#" style="border:1px solid #2a3a31;font-size:12px;font-weight:600;padding:11px 22px;border-radius:22px">Hot</a>
+        </div>
+        <div class="stats" style="display:flex;gap:36px;margin-top:40px;font-size:11px;color:#9aa8a0">
+          <div><b style="display:block;font-size:28px;color:#fff">9k+</b>Happy<br>customers</div>
+          <div><b style="display:block;font-size:28px;color:#fff">2k+</b>Unique<br>recipes</div>
+          <div><b style="display:block;font-size:28px;color:#fff">28+</b>Years<br>experience</div>
+        </div>
+      </div>
+
+      <!-- Stakan -->
+      <!-- RASM: asosiy stakan rasmi (PNG, fonsiz) -- src ni o'zingiznikiga almashtiring -->
+      <div class="cup" style="position:relative;height:340px;width:250px;justify-self:center;transform:rotate(2deg)">
+        <img src="./usama-akram-zCDAYROwLC0-unsplash 1.png" alt="Coffee cup" style="width:100%;height:100%;object-fit:cover;border-radius:18px;position:absolute;right:-130px;top:-10px;">
+      </div>
+      <div class="badge" style="position:absolute;right:20px;top:30px;width:70px;height:70px;border-radius:50%;background:#1fd36b;color:#04140b;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center">-45%</div>
+    </div>
+
+    <!-- Feature panel -->
+    <div class="panel" style="background:#f4f7f5;border-radius:26px;padding:22px 30px;display:flex;justify-content:space-around;color:#0b1f14;font-size:13px;font-weight:700;margin-top:40px">
+
+      <div style="text-align:center">
+        <div style="width:62px;height:62px;border-radius:50%;background:#0b3a22;margin:0 auto 8px;display:flex;align-items:center;justify-content:center">
+          <img src="./10 1.png" alt="Tasty" width="28" height="28" style="display:block;object-fit:contain">
+        </div>
+        Tasty
+      </div>
+
+      <div style="text-align:center">
+        <div style="width:62px;height:62px;border-radius:50%;background:#0b3a22;margin:0 auto 8px;display:flex;align-items:center;justify-content:center">
+          <img src="./21 1.png" alt="Fresh" width="28" height="28" style="display:block;object-fit:contain">
+        </div>
+        Fresh
+      </div>
+
+      <div style="text-align:center">
+        <div style="width:62px;height:62px;border-radius:50%;background:#0b3a22;margin:0 auto 8px;display:flex;align-items:center;justify-content:center">
+          <img src="./30 1.png" alt="Available" width="28" height="28" style="display:block;object-fit:contain">
+        </div>
+        Available
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="pad about" style="margin-top:80px;padding:0 60px;display:flex;gap:40px;align-items:center">
+    <div class="about-img" style="width:29%;height:450px;border-radius:20px;background:linear-gradient(160deg,#2c5a3f,#0b1f14);position:relative;flex-shrink:0">
+      <!-- RASM: "We make delicious" bo'limi rasmi (kafe ichki ko'rinishi) -->
+      <img src="./photo-1568036193587-84226a9c5a1b 1.png" alt="Cafe" style="width:100%;height:100%;object-fit:cover;border-radius:20px">
+      <span style="position:absolute;right:-10px;top:-10px;width:54px;height:54px;border-radius:50%;background:#1fd36b;color:#04140b;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center">We have<br>been</span>
+    </div>
+    <div>
+      <h2 style="font-size:38px;font-weight:800;line-height:1.15">We make <span style="color:#1fd36b">delicious</span></h2>
+      <p style="font-size:13px;color:#9aa8a0;margin:12px 0 20px;line-height:1.7;max-width:420px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:12px;font-weight:700;padding:11px 20px;border-radius:22px;display:inline-block">Our Coffee Process</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="menu" class="pad" style="margin-top:70px;padding:0 60px">
+    <h2 class="sec-title" style="font-size:38px;font-weight:800;line-height:1.1">New Our <span style="color:#1fd36b">Products</span></h2>
+    <p style="font-size:13px;color:#9aa8a0;margin:12px 0 26px;max-width:420px;line-height:1.7">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+    <div class="prod-row" style="display:flex;gap:20px">
+      <div class="card" style="flex:1;background:#0d1a13;border:1px solid #1d3326;border-radius:20px;padding:20px;text-align:center">
+        <!-- RASM: mahsulot (stakan) rasmi -->
+        <img src="./usama-akram-zCDAYROwLC0-unsplash 2 (1).png" alt="Product" style="width:88px;height:88px;object-fit:cover;border-radius:50%;margin:0 auto 12px;display:block">
+        <b style="font-size:15px;display:block">Flat</b><span style="font-size:11px;color:#9aa8a0">Coffee drink</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;font-weight:700"><span>$4.9</span><a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:11px;padding:8px 14px;border-radius:14px">Buy Now</a></div>
+      </div>
+      <div class="card" style="flex:1;background:#0d1a13;border:1px solid #1fd36b;border-radius:20px;padding:20px;text-align:center">
+        <!-- RASM: mahsulot (stakan) rasmi -->
+        <img src="./usama-akram-zCDAYROwLC0-unsplash 2.png" alt="Product" style="width:88px;height:88px;object-fit:cover;border-radius:50%;margin:0 auto 12px;display:block">
+        <b style="font-size:15px;display:block">Flat</b><span style="font-size:11px;color:#9aa8a0">Coffee drink</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;font-weight:700"><span>$4.9</span><a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:11px;padding:8px 14px;border-radius:14px">Buy Now</a></div>
+      </div>
+      <div class="card" style="flex:1;background:#0d1a13;border:1px solid #1d3326;border-radius:20px;padding:20px;text-align:center">
+        <!-- RASM: mahsulot (stakan) rasmi -->
+        <img src="./usama-akram-zCDAYROwLC0-unsplash 2 (1).png" alt="Product" style="width:88px;height:88px;object-fit:cover;border-radius:50%;margin:0 auto 12px;display:block">
+        <b style="font-size:15px;display:block">Cappuccino</b><span style="font-size:11px;color:#9aa8a0">Coffee drink</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;font-weight:700"><span>$4.9</span><a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:11px;padding:8px 14px;border-radius:14px">Buy Now</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="pad events-wrap" style="margin-top:70px;padding:0 60px;display:flex;gap:40px;align-items:center">
+    <div style="flex:1">
+      <h2 class="sec-title" style="font-size:38px;font-weight:800;line-height:1.1">Our New <span style="color:#1fd36b">Events</span></h2>
+      <p style="font-size:13px;color:#9aa8a0;margin:12px 0 20px;line-height:1.7;max-width:380px">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+      <a class="btn" href="#" style="background:#1fd36b;color:#04140b;font-size:12px;font-weight:700;padding:11px 22px;border-radius:22px;display:inline-block">All events</a>
+    </div>
+    <div class="events-grid" style="flex:1.3;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:100%">
+      <!-- RASM: event #1 fon rasmi -->
+      <div style="height:110px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="./Rectangle 10.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:relative;padding:14px;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)">TWO COFFEE<br>FOR 1 FREE</span>
+      </div>
+      <!-- RASM: event #2 fon rasmi -->
+      <div style="height:110px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="./Rectangle 11.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:relative;padding:14px;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)">BY CHEM<br>TOUR</span>
+      </div>
+      <!-- RASM: event #3 fon rasmi -->
+      <div style="height:110px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="./Rectangle 12.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:relative;padding:14px;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)">FIVE COFFEE<br>FOR 3 COFFEE</span>
+      </div>
+      <!-- RASM: event #4 fon rasmi -->
+      <div style="height:110px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="./asael-pena-n-HtQS7IgU4-unsplash 2.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:relative;padding:14px;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)">OUR<br>INSTAGRAM</span>
+      </div>
+      <!-- RASM: event #5 fon rasmi -->
+      <div style="grid-column:span 2;height:110px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end">
+        <img src="./Rectangle 9.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span style="position:relative;padding:14px;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)">WHERE ARE YOU<br>CHOOSING?</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="pad contacts" style="margin-top:70px;padding:0 60px;display:flex;gap:40px;align-items:center">
+    <div style="flex:1">
+      <h2 class="sec-title" style="font-size:38px;font-weight:800;line-height:1.1">Our <span style="color:#1fd36b">Contacts</span></h2>
+      <p style="font-size:13px;color:#9aa8a0;margin:12px 0 16px;line-height:1.7;max-width:380px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <div style="font-size:13px;line-height:2.2">
+        <!-- ICON -->
+        <div style="display:flex;align-items:center;gap:10px;color:#fff"><span style="color:#1fd36b;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Tashkent, Uzbekistan</div>
+        <!-- ICON -->
+        <div style="display:flex;align-items:center;gap:10px;color:#fff"><span style="color:#1fd36b;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:supercoffee@gmail.com">supercoffee@gmail.com</a></div>
+        <!-- ICON -->
+        <div style="display:flex;align-items:center;gap:10px;color:#fff"><span style="color:#1fd36b;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="tel:+998999999999">+7-999-999-99-99</a></div>
+      </div>
+    </div>
+    <div class="contact-img" style="width:28%;height:480px;border-radius:20px;background:linear-gradient(160deg,#2c5a3f,#0b1f14);position:relative">
+      <!-- RASM: Contacts bo'limi rasmi (kafe tashqi ko'rinishi) -->
+      <img src="./Group 117.png" alt="Cafe exterior" style="width:100%;height:100%;object-fit:cover;border-radius:20px">
+      <span style="position:absolute;left:-10px;top:-10px;width:54px;height:54px;border-radius:50%;background:#1fd36b;color:#04140b;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center">Get<br>in touch</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pad foot" style="margin-top:70px;padding:22px 60px;border-top:1px solid #1d3326;display:flex;justify-content:space-between;font-size:11px;color:#9aa8a0;line-height:1.8">
+    <a href="#top" style="color:#1fd36b;font-size:15px;font-weight:700">StarBucks</a>
+    <span><a href="#menu">Menu</a><br><a href="#events">Events</a></span>
+    <span><a href="#about">About</a><br><a href="#contacts">Contacts</a></span>
+    <span>© 2026</span>
+  </footer>
+</div>
+
+<script>
+/* ---- RASM: tushib turuvchi kofe donlari (fondagi). Rasmni almashtiring ---- */
+const BEAN_IMG='https://placehold.co/80x80/3b2314/1fd36b?text=%E2%80%A2';
+/* ---- RASM: musiqa tugmasi rasmlari (yoqilgan / o'chirilgan) ---- */
+const ICON_ON='https://placehold.co/88x88/0b3a22/1fd36b?text=ON';
+const ICON_OFF='https://placehold.co/88x88/1d1d1d/888888?text=OFF';
+
+function beans(box,n){
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');d.className='bean';
+    d.style.setProperty('--x',(Math.random()*95)+'%');
+    d.style.setProperty('--s',(18+Math.random()*34)+'px');
+    d.style.setProperty('--d',(9+Math.random()*10)+'s');
+    d.style.setProperty('--dl',(-Math.random()*14)+'s');
+    d.innerHTML='<img alt="" src="'+BEAN_IMG+'">';
+    box.appendChild(d);
+  }
+}
+
+/* ---- Musiqa ---- */
+const bgm=document.getElementById('bgm'),btn=document.getElementById('musicBtn'),mimg=document.getElementById('musicImg');
+let ctx,master,lp,timer,on=false,step=0;
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,261.6,329.6,440],[196,246.9,293.7,392]];
+function pluck(f,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+2);
+  o.connect(g);g.connect(lp);o.start(t);o.stop(t+2.1)}
+function chord(){const t=ctx.currentTime,ch=chords[step++%4];
+  ch.forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=k?f:f/2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11,t+1.5);g.gain.linearRampToValueAtTime(0,t+4.2);
+    o.connect(g);g.connect(lp);o.start(t);o.stop(t+4.3);pluck(f*2,t+k*.55+.2)})}
+function startSynth(){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(.5,ctx.currentTime+3);master.connect(ctx.destination);
+  lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;lp.connect(master);
+  chord();timer=setInterval(chord,4000);
+}
+function setMusic(v){
+  on=v;mimg.src=v?ICON_ON:ICON_OFF;
+  if(bgm.getAttribute('src')){v?bgm.play():bgm.pause();return}
+  if(!ctx){if(v)startSynth();return}
+  v?ctx.resume():ctx.suspend();
+}
+btn.onclick=()=>setMusic(!on);
+
+/* ---- Enter tugmasi ---- */
+document.getElementById('enterBtn').onclick=()=>{
+  const intro=document.getElementById('intro');
+  intro.classList.add('hide');
+  document.body.classList.remove('lock');
+  btn.style.display='block';
+  setMusic(true);               /* musiqa shu yerda boshlanadi (brauzer faqat bosishdan keyin ruxsat beradi) */
+  window.scrollTo(0,0);
+  setTimeout(()=>intro.remove(),1000);
+};
+</script>
+<script id="q-js">
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest('.btn');
+  if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2;
+  var t=document.createElement('span');
+  t.className='q-tolqin';
+  t.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+  b.appendChild(t);
+  t.animate([{transform:'scale(0)',opacity:1},{transform:'scale(1)',opacity:0}],600).onfinish=function(){t.remove()};
+});
+(function(){
+  var n=document.querySelector('.nav');
+  if(!n)return;
+  var joy=document.createElement('div');
+  n.parentNode.insertBefore(joy,n);
+  n.classList.add('q-qotgan');
+  function olcha(){joy.style.height=(n.offsetHeight+20)+'px'}
+  olcha();
+  addEventListener('resize',olcha);
+  addEventListener('load',olcha);
+  if(window.ResizeObserver)new ResizeObserver(olcha).observe(n);
+})();
+(function(){
+  var hammasi=Array.prototype.slice.call(document.body.querySelectorAll('*:not(script):not(style)'));
+  var t=['tasty','fresh','available'].map(function(soz){
+    var mos=hammasi.filter(function(el){return el.textContent.toLowerCase().indexOf(soz)>-1});
+    mos=mos.filter(function(el){return !mos.some(function(b){return b!==el&&el.contains(b)})});
+    return mos[mos.length-1];
+  }).filter(Boolean);
+  if(!t.length)return;
+  var p=t[0].parentElement;
+  while(p&&!t.every(function(el){return p.contains(el)}))p=p.parentElement;
+  if(p&&p!==document.body&&!p.querySelector('h1,.btn,img:not([width])'))p.classList.add('q-panel');
+  else t.forEach(function(el){el.parentElement.classList.add('q-panel')});
+})();
+(function(){
+  document.querySelectorAll('img').forEach(function(r){
+    if(r.closest('.cup,.nav,#intro,.hero,.badge,.stats,.btn,#musicBtn'))return;
+    (r.closest('.card')||r).classList.add('q-rasm');
+  });
+})();
+(function(){
+  var rasmlar=Array.prototype.filter.call(document.querySelectorAll('img'),function(r){
+    var k=r.closest('.card,.q-panel,.q-rasm');
+    return k&&/tasty|fresh|available/i.test(k.textContent);
+  });
+  if(!rasmlar.length)rasmlar=document.querySelectorAll('img.q-rasm,.q-rasm img');
+  Array.prototype.forEach.call(rasmlar,function(r){
+    var k=r.closest('.card,.q-panel,.q-rasm');
+    if(k){k.classList.remove('q-rasm','q-panel');k.classList.add('q-toza')}
+    r.classList.add('q-katta');
+  });
+})();
+(function(){
+  document.querySelectorAll('a,button,.btn').forEach(function(b){
+    if(!/buy\s*now/i.test(b.textContent))return;
+    var k=b.parentElement;
+    while(k&&k!==document.body&&!/coffee\s*drink/i.test(k.textContent))k=k.parentElement;
+    var c=b.closest('.card')||k;
+    if(c&&c!==document.body)c.classList.add('q-mahsulot');
+  });
+})();
+</script>
+</body>
+</html>
